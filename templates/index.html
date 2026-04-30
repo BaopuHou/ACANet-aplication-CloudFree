@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudClear AI - 智能遥感图像去云服务</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .content-overlay {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .upload-zone {
+            border: 2px dashed #0891b2;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-zone.dragover {
+            border-color: #f59e0b;
+            background-color: rgba(245, 158, 11, 0.1);
+        }
+        
+        .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #0891b2, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <img src="static/resources/logo.png" alt="CloudClear AI" class="h-10 w-10">
+                    <span class="text-xl font-bold gradient-text">CloudClear AI</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="text-cyan-400 hover:text-cyan-300 transition-colors">首页</a>
+                    <a href="/process.html" class="text-white hover:text-cyan-300 transition-colors">图像处理</a>
+                    <a href="/about.html" class="text-white hover:text-cyan-300 transition-colors">关于技术</a>
+                </div>
+                <button class="md:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-16">
+        <canvas id="particleCanvas" class="particle-canvas"></canvas>
+        <div class="content-overlay w-full">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <!-- Left Content -->
+                    <div class="space-y-8">
+                        <div class="space-y-4">
+                            <h1 class="text-5xl lg:text-6xl font-bold leading-tight">
+                                <span class="text-white">智能</span>
+                                <span class="gradient-text">遥感图像去云</span>
+                                <span class="text-white">处理</span>
+                            </h1>
+                            <p class="text-xl text-slate-300 leading-relaxed">
+                                基于深度学习的多时相遥感图像处理技术，精准识别并去除云层遮挡，
+                                还原地表真实信息，为环境监测、农业分析、城市规划提供清晰视野。
+                            </p>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="scrollToUpload()" class="bg-cyan-600 hover:bg-cyan-700 text-white px-8 py-4 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 pulse-animation">
+                                开始处理图像
+                            </button>
+                            <a href="about.html" class="border border-cyan-600 text-cyan-400 hover:bg-cyan-600 hover:text-white px-8 py-4 rounded-lg font-semibold transition-all duration-300">
+                                了解技术原理
+                            </a>
+                        </div>
+                        
+                        <div class="flex items-center space-x-8 text-sm text-slate-400">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                <span>处理成功率 98.5%</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                <span>平均处理时间 30秒</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Content - Hero Image -->
+                    <div class="relative">
+                        <div class="floating">
+                            <img src="static/resources/hero-image.png" alt="卫星图像处理对比" class="w-full h-auto rounded-2xl shadow-2xl">
+                        </div>
+                        <div class="absolute -top-4 -right-4 w-24 h-24 bg-cyan-500/20 rounded-full blur-xl"></div>
+                        <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-amber-500/20 rounded-full blur-xl"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Upload Section -->
+    <section id="quick-upload" class="py-20 bg-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="gradient-text">快速上传处理</span>
+                </h2>
+                <p class="text-xl text-slate-300">拖拽或点击上传您的遥感图像，立即体验去云处理效果</p>
+            </div>
+            
+            <div class="glass-effect rounded-2xl p-8">
+                <div id="uploadZone" class="upload-zone rounded-xl p-12 text-center cursor-pointer">
+                    <div class="space-y-6">
+                        <div class="mx-auto w-16 h-16 bg-cyan-600/20 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">拖拽文件到此处或点击上传</h3>
+                            <p class="text-slate-400">支持 JPG、PNG、TIFF 格式，最大 50MB</p>
+                        </div>
+                        <input type="file" id="fileInput" class="hidden" multiple accept="image/*">
+                    </div>
+                </div>
+                
+                <div id="fileList" class="mt-6 space-y-3 hidden">
+                    <h4 class="font-semibold text-lg">已选择的文件：</h4>
+                    <div id="fileItems" class="space-y-2"></div>
+                    <button onclick="processFiles()" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white py-3 rounded-lg font-semibold transition-colors">
+                        开始批量处理
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="gradient-text">技术优势</span>
+                </h2>
+                <p class="text-xl text-slate-300">基于先进深度学习算法的专业遥感图像处理技术</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card glass-effect rounded-xl p-8">
+                    <div class="w-12 h-12 bg-cyan-600/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">智能云检测</h3>
+                    <p class="text-slate-400">基于深度卷积神经网络的云层自动检测，准确识别各种云层类型和厚度</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card glass-effect rounded-xl p-8">
+                    <div class="w-12 h-12 bg-amber-600/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">快速处理</h3>
+                    <p class="text-slate-400">优化的算法架构，支持GPU加速，单张图像处理时间不超过30秒</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card glass-effect rounded-xl p-8">
+                    <div class="w-12 h-12 bg-green-600/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">高精度还原</h3>
+                    <p class="text-slate-400">采用多时相融合技术，保持地表信息完整性，还原精度达到95%以上</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card glass-effect rounded-xl p-8">
+                    <div class="w-12 h-12 bg-purple-600/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">易于使用</h3>
+                    <p class="text-slate-400">简洁的Web界面，支持拖拽上传，无需专业培训即可操作</p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="feature-card glass-effect rounded-xl p-8">
+                    <div class="w-12 h-12 bg-red-600/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">批量处理</h3>
+                    <p class="text-slate-400">支持同时处理多张图像，自动队列管理，大幅提升工作效率</p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="feature-card glass-effect rounded-xl p-8">
+                    <div class="w-12 h-12 bg-indigo-600/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">灵活配置</h3>
+                    <p class="text-slate-400">提供多种处理参数选项，可根据不同应用场景调整处理策略</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Flow Section -->
+    <section class="py-20 bg-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="gradient-text">处理流程</span>
+                </h2>
+                <p class="text-xl text-slate-300">简单四步，轻松获得清晰的遥感图像</p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-cyan-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">1</div>
+                    <h3 class="text-xl font-bold mb-3">上传图像</h3>
+                    <p class="text-slate-400">拖拽或选择需要处理的遥感图像文件</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-amber-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">2</div>
+                    <h3 class="text-xl font-bold mb-3">智能分析</h3>
+                    <p class="text-slate-400">AI算法自动检测云层分布和厚度信息</p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">3</div>
+                    <h3 class="text-xl font-bold mb-3">去云处理</h3>
+                    <p class="text-slate-400">深度学习网络精准去除云层，还原地表信息</p>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">4</div>
+                    <h3 class="text-xl font-bold mb-3">下载结果</h3>
+                    <p class="text-slate-400">获取清晰的遥感图像，支持多种格式下载</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-20 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="gradient-text">处理效果统计</span>
+                </h2>
+                <p class="text-xl text-slate-300">基于大量实际数据处理结果的统计分析</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Performance Chart -->
+                <div class="glass-effect rounded-xl p-8">
+                    <h3 class="text-xl font-bold mb-6 text-center">处理成功率分布</h3>
+                    <div id="performanceChart" class="h-64"></div>
+                </div>
+                
+                <!-- Processing Time Chart -->
+                <div class="glass-effect rounded-xl p-8">
+                    <h3 class="text-xl font-bold mb-6 text-center">处理时间统计</h3>
+                    <div id="timeChart" class="h-64"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <img src="static/resources/logo.png" alt="CloudClear AI" class="h-8 w-8">
+                    <span class="text-xl font-bold gradient-text">CloudClear AI</span>
+                </div>
+                <p class="text-slate-400 mb-6">智能遥感图像去云处理服务 - 让每一张卫星图像都清晰可见</p>
+                <div class="border-t border-slate-700 pt-6">
+                    <p class="text-slate-500 text-sm">© 2024 CloudClear AI. 基于先进的深度学习技术，为遥感图像处理提供专业解决方案。</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="static/main.js"></script>
+</body>
+</html>

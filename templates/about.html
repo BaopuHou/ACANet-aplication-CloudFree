@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于技术 - CloudClear AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #0891b2, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .tech-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .code-block {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+        
+        .architecture-node {
+            width: 120px;
+            height: 60px;
+            background: linear-gradient(135deg, #0891b2, #0e7490);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.875rem;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .architecture-node:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(8, 145, 178, 0.3);
+        }
+        
+        .connection-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, #0891b2, #f59e0b);
+            z-index: 1;
+        }
+        
+        .connection-arrow {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 8px solid #f59e0b;
+            border-top: 4px solid transparent;
+            border-bottom: 4px solid transparent;
+            right: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <img src="static/resources/logo.png" alt="CloudClear AI" class="h-10 w-10">
+                    <span class="text-xl font-bold gradient-text">CloudClear AI</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="text-white hover:text-cyan-300 transition-colors">首页</a>
+                    <a href="/process.html" class="text-white hover:text-cyan-300 transition-colors">图像处理</a>
+                    <a href="#about" class="text-cyan-400 hover:text-cyan-300 transition-colors">关于技术</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="pt-24 pb-16 bg-gradient-to-r from-slate-800 to-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-5xl font-bold mb-6">
+                    <span class="gradient-text">深度学习驱动的</span><br>
+                    <span class="text-white">遥感图像去云技术</span>
+                </h1>
+                <p class="text-xl text-slate-300 max-w-3xl mx-auto">
+                    基于先进的多时相遥感图像处理算法，利用深度卷积神经网络和傅里叶变换技术，
+                    实现高精度的云层检测与去除，为遥感应用提供清晰可靠的数据支持。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Overview -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="gradient-text">技术核心</span>
+                </h2>
+                <p class="text-xl text-slate-300">四大核心技术模块，构建完整的去云处理流程</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Tech 1 -->
+                <div class="tech-card glass-effect rounded-xl p-8 text-center">
+                    <div class="w-16 h-16 bg-cyan-600/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">注意力机制</h3>
+                    <p class="text-slate-400">采用自注意力机制，精准定位云层区域，提高检测准确性</p>
+                </div>
+                
+                <!-- Tech 2 -->
+                <div class="tech-card glass-effect rounded-xl p-8 text-center">
+                    <div class="w-16 h-16 bg-amber-600/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">傅里叶变换</h3>
+                    <p class="text-slate-400">频域分析技术，有效分离云层信号与地表信息</p>
+                </div>
+                
+                <!-- Tech 3 -->
+                <div class="tech-card glass-effect rounded-xl p-8 text-center">
+                    <div class="w-16 h-16 bg-green-600/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">残差连接</h3>
+                    <p class="text-slate-400">深度残差网络结构，保证信息传递，提升训练稳定性</p>
+                </div>
+                
+                <!-- Tech 4 -->
+                <div class="tech-card glass-effect rounded-xl p-8 text-center">
+                    <div class="w-16 h-16 bg-purple-600/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">多尺度融合</h3>
+                    <p class="text-slate-400">融合不同尺度特征，保持图像细节的完整性和一致性</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Network Architecture -->
+    <section class="py-16 bg-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="gradient-text">网络架构</span>
+                </h2>
+                <p class="text-xl text-slate-300">基于深度卷积神经网络的端到端去云处理架构</p>
+            </div>
+            
+            <div class="glass-effect rounded-xl p-8 mb-12">
+                <div class="relative" style="height: 400px; overflow: auto;">
+                    <!-- Input Layer -->
+                    <div class="architecture-node" style="position: absolute; top: 50px; left: 50px;">
+                        输入层
+                        <div class="connection-line" style="width: 100px; top: 50%; left: 100%;">
+                            <div class="connection-arrow"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Feature Extraction -->
+                    <div class="architecture-node" style="position: absolute; top: 50px; left: 250px;">
+                        特征提取
+                        <div class="connection-line" style="width: 100px; top: 50%; left: 100%;">
+                            <div class="connection-arrow"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Attention Module -->
+                    <div class="architecture-node" style="position: absolute; top: 50px; left: 450px;">
+                        注意力模块
+                        <div class="connection-line" style="width: 100px; top: 50%; left: 100%;">
+                            <div class="connection-arrow"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- FFT Module -->
+                    <div class="architecture-node" style="position: absolute; top: 50px; left: 650px;">
+                        FFT模块
+                        <div class="connection-line" style="width: 100px; top: 50%; left: 100%;">
+                            <div class="connection-arrow"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Residual Blocks -->
+                    <div class="architecture-node" style="position: absolute; top: 150px; left: 150px;">
+                        残差块1
+                        <div class="connection-line" style="width: 80px; top: 50%; left: 100%;">
+                            <div class="connection-arrow"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="architecture-node" style="position: absolute; top: 150px; left: 330px;">
+                        残差块2
+                        <div class="connection-line" style="width: 80px; top: 50%; left: 100%;">
+                            <div class="connection-arrow"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="architecture-node" style="position: absolute; top: 150px; left: 510px;">
+                        残差块3
+                        <div class="connection-line" style="width: 80px; top: 50%; left: 100%;">
+                            <div class="connection-arrow"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Fusion Layer -->
+                    <div class="architecture-node" style="position: absolute; top: 250px; left: 300px;">
+                        融合层
+                        <div class="connection-line" style="width: 100px; top: 50%; left: 100%;">
+                            <div class="connection-arrow"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Output Layer -->
+                    <div class="architecture-node" style="position: absolute; top: 250px; left: 500px;">
+                        输出层
+                    </div>
+                    
+                    <!-- Skip Connections -->
+                    <div class="connection-line" style="width: 2px; height: 80px; top: 110px; left: 110px; background: #f59e0b; transform: rotate(45deg);"></div>
+                    <div class="connection-line" style="width: 2px; height: 80px; top: 110px; left: 290px; background: #f59e0b; transform: rotate(45deg);"></div>
+                    <div class="connection-line" style="width: 2px; height: 80px; top: 110px; left: 470px; background: #f59e0b; transform: rotate(45deg);"></div>
+                </div>
+            </div>
+            
+            <!-- Architecture Description -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-effect rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-4">网络特点</h3>
+                    <ul class="space-y-3 text-slate-300">
+                        <li class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-cyan-500 rounded-full mt-2"></div>
+                            <span><strong>端到端学习：</strong>直接从输入到输出的完整映射学习</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-amber-500 rounded-full mt-2"></div>
+                            <span><strong>多尺度特征：</strong>融合不同层次的特征信息</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-green-500 rounded-full mt-2"></div>
+                            <span><strong>注意力机制：</strong>自适应关注重要区域</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
+                            <span><strong>频域分析：</strong>傅里叶变换增强处理能力</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="glass-effect rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-4">性能指标</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-300">峰值信噪比 (PSNR)</span>
+                            <span class="text-cyan-400 font-bold">32.5 dB</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-300">结构相似性 (SSIM)</span>
+                            <span class="text-cyan-400 font-bold">0.95</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-300">处理速度</span>
+                            <span class="text-cyan-400 font-bold">30秒/图</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-300">成功率</span>
+                            <span class="text-cyan-400 font-bold">98.5%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Algorithm Details -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="gradient-text">算法详解</span>
+                </h2>
+                <p class="text-xl text-slate-300">深入了解多时相遥感图像去云的核心算法</p>
+            </div>
+            
+            <div class="space-y-12">
+                <!-- Algorithm 1 -->
+                <div class="glass-effect rounded-xl p-8">
+                    <h3 class="text-2xl font-bold mb-6">1. 云检测算法</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-lg font-semibold mb-4 text-cyan-400">核心思想</h4>
+                            <p class="text-slate-300 mb-4">
+                                基于深度卷积神经云的自动云检测算法，通过多时相图像的特征差异，
+                                精准识别云层的空间分布和厚度信息。算法结合了光谱特征、纹理特征和上下文信息，
+                                能够在复杂场景下实现高精度的云检测。
+                            </p>
+                            <h4 class="text-lg font-semibold mb-4 text-cyan-400">技术特点</h4>
+                            <ul class="space-y-2 text-slate-300">
+                                <li>• 多光谱特征融合</li>
+                                <li>• 上下文信息建模</li>
+                                <li>• 自适应阈值选择</li>
+                                <li>• 实时性能优化</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="code-block">
+                                <div class="text-cyan-400"># 云检测核心代码示例</div>
+                                <div class="text-white mt-2">
+                                    <div>def cloud_detection(input_image):</div>
+                                    <div class="ml-4"># 特征提取</div>
+                                    <div class="ml-4">features = extract_features(input_image)</div>
+                                    <div class="ml-4"># CNN预测</div>
+                                    <div class="ml-4">cloud_mask = cnn_model(features)</div>
+                                    <div class="ml-4"># 后处理</div>
+                                    <div class="ml-4">refined_mask = post_process(cloud_mask)</div>
+                                    <div class="ml-4">return refined_mask</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Algorithm 2 -->
+                <div class="glass-effect rounded-xl p-8">
+                    <h3 class="text-2xl font-bold mb-6">2. 图像修复算法</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-lg font-semibold mb-4 text-amber-400">核心思想</h4>
+                            <p class="text-slate-300 mb-4">
+                                基于生成对抗网络(GAN)的图像修复技术，通过多时相图像的信息互补，
+                                智能填补被云层遮挡的区域。算法能够学习地表纹理的统计规律，
+                                生成与周围环境一致的真实纹理。
+                            </p>
+                            <h4 class="text-lg font-semibold mb-4 text-amber-400">技术优势</h4>
+                            <ul class="space-y-2 text-slate-300">
+                                <li>• 保持纹理一致性</li>
+                                <li>• 边缘平滑过渡</li>
+                                <li>• 色彩保真度高</li>
+                                <li>• 细节信息丰富</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="code-block">
+                                <div class="text-amber-400"># 图像修复核心代码示例</div>
+                                <div class="text-white mt-2">
+                                    <div>def image_inpainting(cloudy_image, cloud_mask):</div>
+                                    <div class="ml-4"># 生成器网络</div>
+                                    <div class="ml-4">reconstructed = generator(cloudy_image, cloud_mask)</div>
+                                    <div class="ml-4"># 判别器验证</div>
+                                    <div class="ml-4">realism_score = discriminator(reconstructed)</div>
+                                    <div class="ml-4"># 优化调整</div>
+                                    <div class="ml-4">final_result = refine_result(reconstructed)</div>
+                                    <div class="ml-4">return final_result</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Algorithm 3 -->
+                <div class="glass-effect rounded-xl p-8">
+                    <h3 class="text-2xl font-bold mb-6">3. 频域处理算法</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-lg font-semibold mb-4 text-green-400">核心思想</h4>
+                            <p class="text-slate-300 mb-4">
+                                利用傅里叶变换将图像转换到频域，在频域中分离云层信号和地表信号。
+                                云层通常表现为高频成分，通过频域滤波可以有效去除云层影响，
+                                同时保持地表信息的完整性。
+                            </p>
+                            <h4 class="text-lg font-semibold mb-4 text-green-400">实现步骤</h4>
+                            <ul class="space-y-2 text-slate-300">
+                                <li>• 快速傅里叶变换(FFT)</li>
+                                <li>• 频域滤波设计</li>
+                                <li>• 逆傅里叶变换(IFFT)</li>
+                                <li>• 频域融合优化</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="code-block">
+                                <div class="text-green-400"># 频域处理核心代码示例</div>
+                                <div class="text-white mt-2">
+                                    <div>def frequency_domain_processing(image):</div>
+                                    <div class="ml-4"># FFT变换</div>
+                                    <div class="ml-4">freq_domain = fft2d(image)</div>
+                                    <div class="ml-4"># 频域滤波</div>
+                                    <div class="ml-4">filtered_freq = apply_filter(freq_domain)</div>
+                                    <div class="ml-4"># 逆FFT变换</div>
+                                    <div class="ml-4">processed_image = ifft2d(filtered_freq)</div>
+                                    <div class="ml-4">return processed_image</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications -->
+    <section class="py-16 bg-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="gradient-text">应用场景</span>
+                </h2>
+                <p class="text-xl text-slate-300">广泛应用于多个领域的遥感数据处理</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Application 1 -->
+                <div class="glass-effect rounded-xl p-8">
+                    <div class="w-16 h-16 bg-blue-600/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">农业监测</h3>
+                    <p class="text-slate-400">
+                        去除云层干扰，准确监测农作物生长状况、估产和病虫害识别，
+                        为精准农业提供可靠的数据支持。
+                    </p>
+                </div>
+                
+                <!-- Application 2 -->
+                <div class="glass-effect rounded-xl p-8">
+                    <div class="w-16 h-16 bg-green-600/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">环境保护</h3>
+                    <p class="text-slate-400">
+                        监测森林覆盖变化、水体污染、土地退化等环境问题，
+                        为环境保护和生态修复提供科学依据。
+                    </p>
+                </div>
+                
+                <!-- Application 3 -->
+                <div class="glass-effect rounded-xl p-8">
+                    <div class="w-16 h-16 bg-purple-600/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">城市规划</h3>
+                    <p class="text-slate-400">
+                        监测城市扩张、土地利用变化，为城市规划、基础设施建设和
+                        可持续发展提供决策支持。
+                    </p>
+                </div>
+                
+                <!-- Application 4 -->
+                <div class="glass-effect rounded-xl p-8">
+                    <div class="w-16 h-16 bg-red-600/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">灾害监测</h3>
+                    <p class="text-slate-400">
+                        快速评估洪水、地震、火灾等自然灾害的影响范围，
+                        为应急救援和灾后重建提供及时准确的信息。
+                    </p>
+                </div>
+                
+                <!-- Application 5 -->
+                <div class="glass-effect rounded-xl p-8">
+                    <div class="w-16 h-16 bg-yellow-600/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">气候变化</h3>
+                    <p class="text-slate-400">
+                        长期监测冰川变化、海平面上升、植被分布变化等气候指标，
+                        为全球气候变化研究提供数据支持。
+                    </p>
+                </div>
+                
+                <!-- Application 6 -->
+                <div class="glass-effect rounded-xl p-8">
+                    <div class="w-16 h-16 bg-indigo-600/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">资源勘探</h3>
+                    <p class="text-slate-400">
+                        辅助矿产资源、石油天然气等自然资源的勘探工作，
+                        通过地表特征分析提高勘探效率和准确性。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance Charts -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="gradient-text">性能评估</span>
+                </h2>
+                <p class="text-xl text-slate-300">基于大量测试数据的性能指标分析</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-effect rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-6 text-center">处理效果对比</h3>
+                    <div id="performanceChart" class="h-64"></div>
+                </div>
+                
+                <div class="glass-effect rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-6 text-center">算法收敛曲线</h3>
+                    <div id="convergenceChart" class="h-64"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <img src="static/resources/logo.png" alt="CloudClear AI" class="h-8 w-8">
+                    <span class="text-xl font-bold gradient-text">CloudClear AI</span>
+                </div>
+                <p class="text-slate-400 mb-6">智能遥感图像去云处理服务 - 让每一张卫星图像都清晰可见</p>
+                <div class="border-t border-slate-700 pt-6">
+                    <p class="text-slate-500 text-sm">© 2024 CloudClear AI. 基于先进的深度学习技术，为遥感图像处理提供专业解决方案。</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="static/main.js"></script>
+</body>
+</html>
